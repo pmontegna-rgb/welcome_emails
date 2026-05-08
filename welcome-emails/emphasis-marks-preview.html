@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hand-drawn emphasis marks — preview</title>
+<style>
+  :root {
+    --navy: #0D0A2E;
+    --navy-2: #1B1858;
+    --white: #FFFFFF;
+    --blue: #2D71E8;
+    --sky: #5BB7F7;
+    --teal: #2DD4BF;
+    --lime: #C7EE3F;
+    --hairline: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: 'Sofia Pro','Poppins',Arial,sans-serif; background: #0a0820; color: #fff; }
+  body { padding: 48px; }
+  h1 { font-weight: 900; text-transform: uppercase; letter-spacing: 0; margin: 0 0 8px 0; font-size: 32px; }
+  .sub { color: #9aa6c2; font-size: 14px; margin-bottom: 40px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--navy-2) 0%, var(--navy) 100%);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 24px;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .card .name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9aa6c2;
+  }
+  .card .marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* Mockups */
+  .mockup-section h2 {
+    font-weight: 900; text-transform: uppercase; font-size: 18px; letter-spacing: 0.05em;
+    margin: 32px 0 12px 0; color: #9aa6c2;
+  }
+  .mockup {
+    background: linear-gradient(180deg, var(--navy-2) 0%, var(--navy) 100%);
+    border-radius: 16px;
+    padding: 56px 48px 48px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mockup .eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .mockup .head {
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: 0;
+    margin: 0;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+  }
+  .mockup .word { position: relative; display: inline-block; }
+  .mockup .word .mark {
+    position: absolute;
+    pointer-events: none;
+  }
+  /* Specific mockup positions */
+  .mockup-1 .word .mark { left: -8px; right: -8px; top: -10px; bottom: -10px; width: auto; height: auto; }
+  .mockup-2 .word .mark { left: -6px; right: -6px; bottom: -16px; height: 22px; width: auto; }
+  .mockup-3 .word .mark { left: 50%; transform: translateX(-50%); top: -28px; }
+  .mockup-4 .word .mark { right: -42px; top: -8px; }
+</style>
+</head>
+<body>
+
+<h1>Emphasis marks — SVG draft</h1>
+<div class="sub">Hand-drawn style mimicking the SpotOn asset sheet. All scale cleanly and recolor via <code>currentColor</code>.</div>
+
+<div class="grid">
+
+  <!-- 1. Wobbly circle -->
+  <div class="card">
+    <div class="marks">
+      <svg width="120" height="60" viewBox="0 0 200 100" fill="none" stroke="#5BB7F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 22,54 C 18,32 60,14 110,16 C 158,19 188,38 184,58 C 180,80 132,92 88,88 C 46,84 14,72 22,54 Z" />
+      </svg>
+    </div>
+    <div class="name">Wobbly circle</div>
+  </div>
+
+  <!-- 2. Brush underline -->
+  <div class="card">
+    <div class="marks">
+      <svg width="180" height="40" viewBox="0 0 200 40" fill="none" stroke="#2D71E8" stroke-linecap="round">
+        <path d="M 8,8 C 60,5 120,11 192,8" stroke-width="3.5"/>
+        <path d="M 12,16 C 70,14 140,18 188,15" stroke-width="3"/>
+        <path d="M 6,24 C 60,22 120,26 194,23" stroke-width="3.5"/>
+        <path d="M 14,32 C 80,30 150,33 184,31" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="name">Brush underline</div>
+  </div>
+
+  <!-- 3. Wobbly underline (single) -->
+  <div class="card">
+    <div class="marks">
+      <svg width="160" height="20" viewBox="0 0 200 20" fill="none" stroke="#C7EE3F" stroke-width="3.5" stroke-linecap="round">
+        <path d="M 8,12 C 32,6 72,14 110,9 C 144,5 174,13 192,10" />
+      </svg>
+    </div>
+    <div class="name">Wobbly underline</div>
+  </div>
+
+  <!-- 4. Arrow up-right -->
+  <div class="card">
+    <div class="marks">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 14,68 C 20,42 36,20 64,12" />
+        <path d="M 50,7 L 64,12 L 60,27" />
+      </svg>
+    </div>
+    <div class="name">Curved arrow</div>
+  </div>
+
+  <!-- 5. Checkmark -->
+  <div class="card">
+    <div class="marks">
+      <svg width="70" height="60" viewBox="0 0 70 60" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 8,30 C 12,32 18,40 24,46 C 32,38 46,18 62,8" />
+      </svg>
+    </div>
+    <div class="name">Checkmark</div>
+  </div>
+
+  <!-- 6. Starburst -->
+  <div class="card">
+    <div class="marks">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="#C7EE3F" stroke-width="2.5" stroke-linecap="round">
+        <path d="M 40,8 L 40,22"/>
+        <path d="M 40,58 L 40,72"/>
+        <path d="M 8,40 L 22,40"/>
+        <path d="M 58,40 L 72,40"/>
+        <path d="M 17,17 L 27,27"/>
+        <path d="M 53,53 L 63,63"/>
+        <path d="M 63,17 L 53,27"/>
+        <path d="M 17,63 L 27,53"/>
+      </svg>
+    </div>
+    <div class="name">Starburst</div>
+  </div>
+
+  <!-- 7. Asterisk -->
+  <div class="card">
+    <div class="marks">
+      <svg width="50" height="50" viewBox="0 0 40 40" fill="none" stroke="#2D71E8" stroke-width="3" stroke-linecap="round">
+        <path d="M 20,6 L 20,34"/>
+        <path d="M 7,20 L 33,20"/>
+        <path d="M 10,10 L 30,30"/>
+        <path d="M 30,10 L 10,30"/>
+      </svg>
+    </div>
+    <div class="name">Asterisk</div>
+  </div>
+
+  <!-- 8. Squiggle scribble -->
+  <div class="card">
+    <div class="marks">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 30,46 C 18,44 12,32 20,22 C 28,14 44,16 47,28 C 50,40 38,48 26,44 C 18,41 14,32 22,26 C 30,20 42,24 41,32 C 40,38 32,40 28,36"/>
+      </svg>
+    </div>
+    <div class="name">Squiggle</div>
+  </div>
+
+  <!-- 9. Down arrow -->
+  <div class="card">
+    <div class="marks">
+      <svg width="50" height="80" viewBox="0 0 50 80" fill="none" stroke="#5BB7F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 25,8 C 23,28 27,48 25,68" />
+        <path d="M 14,56 L 25,70 L 36,55" />
+      </svg>
+    </div>
+    <div class="name">Down arrow</div>
+  </div>
+
+  <!-- 10. X mark -->
+  <div class="card">
+    <div class="marks">
+      <svg width="50" height="50" viewBox="0 0 50 50" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">
+        <path d="M 10,10 C 18,18 30,30 40,40"/>
+        <path d="M 40,11 C 30,20 20,30 10,41"/>
+      </svg>
+    </div>
+    <div class="name">X mark</div>
+  </div>
+
+  <!-- 11. Sparkle / 4-point -->
+  <div class="card">
+    <div class="marks">
+      <svg width="50" height="50" viewBox="0 0 50 50" fill="#C7EE3F" stroke="#C7EE3F" stroke-width="1" stroke-linejoin="round">
+        <path d="M 25,4 C 26,18 28,22 46,25 C 28,28 26,30 25,46 C 24,30 22,28 4,25 C 22,22 24,18 25,4 Z" />
+      </svg>
+    </div>
+    <div class="name">Sparkle</div>
+  </div>
+
+  <!-- 12. Double underline -->
+  <div class="card">
+    <div class="marks">
+      <svg width="160" height="24" viewBox="0 0 200 24" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round">
+        <path d="M 8,8 C 50,4 130,12 192,7" />
+        <path d="M 10,18 C 60,15 120,21 188,16" />
+      </svg>
+    </div>
+    <div class="name">Double underline</div>
+  </div>
+
+</div>
+
+<!-- Mockups -->
+<div class="mockup-section">
+  <h2>In context</h2>
+
+  <!-- Mockup 1: circled word -->
+  <div class="mockup mockup-1">
+    <div class="head">
+      Your kickoff <span class="word">call<svg class="mark" viewBox="0 0 200 100" preserveAspectRatio="none" fill="none" stroke="#C7EE3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,54 C 18,32 60,14 110,16 C 158,19 188,38 184,58 C 180,80 132,92 88,88 C 46,84 14,72 22,54 Z" /></svg></span> is on the books
+    </div>
+  </div>
+
+  <!-- Mockup 2: brush underline -->
+  <div class="mockup mockup-2">
+    <div class="head">
+      You're <span class="word">live<svg class="mark" viewBox="0 0 200 40" preserveAspectRatio="none" fill="none" stroke="#2D71E8" stroke-linecap="round"><path d="M 8,8 C 60,5 120,11 192,8" stroke-width="3.5"/><path d="M 12,16 C 70,14 140,18 188,15" stroke-width="3"/><path d="M 6,24 C 60,22 120,26 194,23" stroke-width="3.5"/><path d="M 14,32 C 80,30 150,33 184,31" stroke-width="2.5"/></svg></span> on SpotOn
+    </div>
+  </div>
+
+  <!-- Mockup 3: starburst over word -->
+  <div class="mockup mockup-3">
+    <div class="head">
+      Menu <span class="word"><svg class="mark" width="40" height="40" viewBox="0 0 80 80" fill="none" stroke="#C7EE3F" stroke-width="2.5" stroke-linecap="round"><path d="M 40,8 L 40,22"/><path d="M 40,58 L 40,72"/><path d="M 8,40 L 22,40"/><path d="M 58,40 L 72,40"/><path d="M 17,17 L 27,27"/><path d="M 53,53 L 63,63"/><path d="M 63,17 L 53,27"/><path d="M 17,63 L 27,53"/></svg>locked</span> in
+    </div>
+  </div>
+
+  <!-- Mockup 4: arrow pointing to date -->
+  <div class="mockup mockup-4">
+    <div class="head">
+      We'll see you <span class="word">Tuesday<svg class="mark" width="44" height="44" viewBox="0 0 80 80" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M 14,68 C 20,42 36,20 64,12" /><path d="M 50,7 L 64,12 L 60,27" /></svg></span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

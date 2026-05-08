@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You're live on SpotOn</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --navy: #0D0A2E;
+    --blue: #2D71E8;
+    --blue-deep: #174AB5;
+    --blue-soft: #EFF5FF;
+    --slate: #3B4A68;
+    --muted: #637CA8;
+    --hairline: #E2E9F3;
+    --bg: #F4F7FA;
+    --white: #FFFFFF;
+    --ink: #0A091B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--bg);
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .preheader {
+    max-width: 600px;
+    margin: 0 auto 12px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .email {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(13, 10, 46, 0.06);
+  }
+  .banner {
+    background: linear-gradient(180deg, #1B1858 0%, #0D0A2E 100%);
+  }
+  .header {
+    background: transparent;
+    padding: 20px 48px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark { display: flex; align-items: center; gap: 8px; }
+  .wordmark svg { display: block; }
+  .hero {
+    position: relative;
+    background: transparent;
+    color: var(--white);
+    padding: 0;
+    overflow: hidden;
+  }
+  .hero-image {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 48px 24px;
+  }
+  .eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    margin-bottom: 12px;
+  }
+  .opener {
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin: 0;
+    color: var(--white);
+  }
+  /* Hand-drawn emphasis mark — brand asset */
+  .mark-word {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .mark-word .mark {
+    position: absolute;
+    pointer-events: none;
+    display: block;
+  }
+  .mark-word--circle .mark {
+    left: -18px;
+    top: -20px;
+    width: calc(100% + 36px);
+    height: calc(100% + 40px);
+  }
+  .mark-word--underline .mark {
+    left: -4px;
+    bottom: -10px;
+    width: calc(100% + 8px);
+    height: auto;
+  }
+/* Journey strip — compact in-header variant */
+  .journey {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .journey-step {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 500;
+  }
+  .journey-step--active {
+    color: var(--white);
+    font-weight: 700;
+  }
+  .journey-arrow {
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    background: transparent;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.4);
+    transform: rotate(45deg);
+  }
+  .journey-arrow::after { display: none; }
+  .journey--hero { display: none; }
+
+  .body {
+    padding: 24px 48px 0;
+    color: var(--slate);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .body p { margin: 0 0 12px; }
+  .body p:last-child { margin-bottom: 0; }
+  .body p strong { color: var(--navy); font-weight: 600; }
+  .body p.lede {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .chip {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #027A48;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* Video block */
+  .video {
+    margin: 24px 48px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--navy);
+  }
+  .video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background:
+      linear-gradient(180deg, rgba(13,10,46,0.55) 0%, rgba(13,10,46,0.85) 100%),
+      radial-gradient(circle at 30% 30%, rgba(45, 113, 232, 0.35), transparent 55%),
+      var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .video-play {
+    width: 72px;
+    height: 72px;
+    border-radius: 96px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+  }
+  .video-play svg { display: block; }
+  .video-meta {
+    padding: 20px 24px;
+    color: var(--white);
+  }
+  .video-eyebrow {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .video-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .video-sub {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .video-placeholder {
+    margin: 8px 48px 0;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* Section title between blocks */
+  .section-title {
+    margin: 32px 48px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Help card */
+  .help {
+    margin: 24px 48px;
+    padding: 24px;
+    background: var(--blue-soft);
+    border-radius: 12px;
+  }
+  .help-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+  .help-sub {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.55;
+    margin: 0 0 16px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    background: var(--blue);
+    color: var(--white) !important;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 96px;
+    letter-spacing: 0;
+  }
+  .btn-secondary {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--white);
+    color: var(--blue) !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 96px;
+    border: 1px solid var(--hairline);
+  }
+
+  /* Support channels list */
+  .support {
+    margin: 24px 48px;
+    padding: 8px 24px;
+    background: var(--bg);
+    border-radius: 12px;
+  }
+  .support-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+  }
+  .support-row + .support-row { border-top: 1px solid var(--hairline); }
+  .support-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 96px;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .support-icon svg { display: block; }
+  .support-body { flex: 1; }
+  .support-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .support-detail {
+    font-size: 13px;
+    color: var(--slate);
+    line-height: 1.45;
+  }
+  .support-detail a {
+    color: var(--blue-deep);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .support-hours {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Helper */
+  .helper {
+    margin: 24px 48px;
+    padding: 16px 24px;
+    background: var(--blue-soft);
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--navy);
+  }
+  .helper a {
+    color: var(--blue-deep);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  /* Signature */
+  .signature {
+    margin: 32px 48px 16px;
+    padding: 24px;
+    background: var(--bg);
+    border-radius: 12px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .sig-avatar {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 96px;
+    background-color: var(--blue);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .sig-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sig-body { flex: 1; }
+  .sig-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 0 0 2px;
+  }
+  .sig-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--blue);
+    margin: 0 0 8px;
+  }
+  .sig-meta {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--slate);
+    margin: 0;
+  }
+  .sig-meta a { color: var(--slate); text-decoration: none; }
+
+  .footer {
+    padding: 24px 48px 32px;
+    background: var(--bg);
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .footer a {
+    color: var(--muted);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 520px) {
+    .header, .body, .footer { padding-left: 24px; padding-right: 24px; }
+    .hero-image { padding: 12px 24px 24px; }
+    .opener { font-size: 28px; }
+    .video, .help, .support, .helper, .signature, .section-title, .video-placeholder { margin-left: 24px; margin-right: 24px; }
+    .header { flex-wrap: wrap; row-gap: 10px; padding-top: 14px; padding-bottom: 14px; }
+    .header .journey { display: none; }
+    .journey--hero { display: flex; width: 100%; font-size: 10px; gap: 4px; letter-spacing: 0.02em; justify-content: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
+  }
+  .mark-word .mark { filter: hue-rotate(-30deg) saturate(1.5) brightness(1.15); }
+</style>
+</head>
+<body>
+
+<div class="preheader">You're officially live. Here's where to learn more and how to reach support.</div>
+
+<div class="email">
+
+  <div class="banner">
+
+  <div class="header">
+    <div class="wordmark" aria-label="SpotOn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/>
+      </svg>
+      <span style="color:#FFFFFF;font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;">SpotOn</span>
+    </div>
+    <div class="journey" role="list" aria-label="Onboarding phase">
+      <span class="journey-step" role="listitem">Kick-off</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step" role="listitem">POS build</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step" role="listitem">Install &amp; train</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step journey-step--active" role="listitem">Go live</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-image">
+      <div class="journey journey--hero" role="list" aria-label="Onboarding phase">
+            <span class="journey-step" role="listitem">Kick-off</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step" role="listitem">POS build</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step" role="listitem">Install &amp; train</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step journey-step--active" role="listitem">Go live</span>
+          </div>
+      <h1 class="opener">You&#8217;re officially <span class="mark-word mark-word--underline">live<img class="mark" src="marks/lightblueline.png" alt=""></span></h1>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="body">
+    <p class="lede">Hi Maria,</p>
+    <p>Today's transactions are running through SpotOn.</p>
+  </div>
+
+  <div class="section-title">We're here for what comes next</div>
+
+  <div class="help">
+    <h3 class="help-title">SpotOn Help</h3>
+    <p class="help-sub">Step-by-step articles and training videos to answer most questions in under a minute. Bookmark it.</p>
+    <a href="https://help.spoton.com" class="btn">Visit SpotOn Help</a>
+  </div>
+
+  <div class="section-title">Reach support</div>
+
+  <div class="support">
+    <div class="support-row">
+      <div class="support-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8AC4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <div class="support-body">
+        <div class="support-label">Phone us 24/7</div>
+        <div class="support-detail"><a href="tel:+18778144102">(877) 814-4102</a></div>
+        <div class="support-hours">For anything urgent. Think down terminals, payment issues, end-of-day hiccups.</div>
+      </div>
+    </div>
+    <div class="support-row">
+      <div class="support-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8AC4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="support-body">
+        <div class="support-label">Email</div>
+        <div class="support-detail"><a href="mailto:support@spoton.com">support@spoton.com</a></div>
+        <div class="support-hours">For non-urgent questions and follow-ups.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="signature">
+    <div class="sig-avatar">
+      SC
+    </div>
+    <div class="sig-body">
+      <div class="sig-name">Sarah Chen</div>
+      <div class="sig-title">Onboarding Specialist</div>
+      <p class="sig-meta"><a href="tel:+13125550142">(312) 555-0142</a> &middot; <a href="mailto:sarah.chen@spoton.com">sarah.chen@spoton.com</a></p>
+    </div>
+  </div>
+
+  <div class="footer">
+    SpotOn &middot; 100 California Street, Suite 700, San Francisco, CA 94111<br />
+    <a href="#">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="#">Manage preferences</a>
+  </div>
+
+</div>
+
+</body>
+</html>

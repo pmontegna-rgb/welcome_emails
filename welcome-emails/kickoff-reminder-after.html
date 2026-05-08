@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Today's your kickoff call</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --navy: #0D0A2E;
+    --blue: #2D71E8;
+    --blue-deep: #174AB5;
+    --blue-soft: #EFF5FF;
+    --slate: #3B4A68;
+    --muted: #637CA8;
+    --hairline: #E2E9F3;
+    --bg: #F4F7FA;
+    --white: #FFFFFF;
+    --ink: #0A091B;
+    --purple: #7C3AED;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--bg);
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .preheader {
+    max-width: 600px;
+    margin: 0 auto 12px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .email {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(13, 10, 46, 0.06);
+  }
+  .banner {
+    background: linear-gradient(180deg, #1B1858 0%, #0D0A2E 100%);
+  }
+  .header {
+    background: transparent;
+    padding: 20px 48px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark { display: flex; align-items: center; gap: 8px; }
+  .wordmark svg { display: block; }
+  .hero {
+    position: relative;
+    background: transparent;
+    color: var(--white);
+    padding: 0;
+    overflow: hidden;
+  }
+  .hero-image {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 48px 24px;
+  }
+  .eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    margin-bottom: 12px;
+  }
+  .opener {
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin: 0;
+    color: var(--white);
+  }
+  /* Journey strip — compact in-header variant */
+  .journey {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .journey-step {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 500;
+  }
+  .journey-step--active {
+    color: var(--white);
+    font-weight: 700;
+  }
+  .journey-arrow {
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    background: transparent;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.4);
+    transform: rotate(45deg);
+  }
+  .journey-arrow::after { display: none; }
+  .journey--hero { display: none; }
+  .journeys {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .journey--sub {
+    font-size: 10px;
+    opacity: 0.7;
+  }
+  .body {
+    padding: 24px 48px 0;
+    color: var(--slate);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .body p { margin: 0 0 12px; }
+  .body p:last-child { margin-bottom: 0; }
+  .body p strong { color: var(--navy); font-weight: 600; }
+  .body p.lede {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .chip {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--purple);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* When card */
+  .when {
+    margin: 24px 48px;
+    padding: 24px;
+    background: var(--blue-soft);
+    border-radius: 12px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .when-day {
+    flex-shrink: 0;
+    width: 72px;
+    text-align: center;
+    border-right: 1px solid #DCE6F5;
+    padding-right: 24px;
+  }
+  .when-month {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .when-date {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .when-body { flex: 1; }
+  .when-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .when-time {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .when-zoom {
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  .cta-wrap { padding: 0 48px; margin: 24px 0; }
+  .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    background: var(--blue);
+    color: var(--white) !important;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 96px;
+    letter-spacing: 0;
+  }
+  .cta-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 12px 0 0;
+  }
+
+  .items {
+    margin: 24px 48px;
+    padding: 24px;
+    background: var(--bg);
+    border-radius: 12px;
+  }
+  .items-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+  .items ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .items li {
+    padding: 8px 0 8px 32px;
+    position: relative;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .items li + li { border-top: 1px solid var(--hairline); }
+  .items li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--blue);
+    border-radius: 96px;
+    background: var(--white);
+    box-sizing: border-box;
+  }
+  .items a {
+    color: var(--blue-deep);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .helper {
+    margin: 24px 48px;
+    padding: 16px 24px;
+    background: var(--blue-soft);
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--navy);
+  }
+  .helper a {
+    color: var(--blue-deep);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .signature {
+    margin: 32px 48px 16px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .signature .signoff {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .signature .name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+
+  .footer {
+    padding: 24px 48px 32px;
+    background: var(--bg);
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .footer a {
+    color: var(--muted);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 520px) {
+    .header, .body, .footer, .cta-wrap { padding-left: 24px; padding-right: 24px; }
+    .hero-image { padding: 12px 24px 24px; }
+    .opener { font-size: 28px; }
+    .when, .items, .helper, .signature { margin-left: 24px; margin-right: 24px; }
+    .when { gap: 16px; }
+    .when-day { width: 56px; padding-right: 16px; }
+    .when-date { font-size: 26px; }
+    .header { flex-direction: column; align-items: stretch; gap: 10px; padding-top: 14px; padding-bottom: 14px; }
+    .header .journey { display: none; }
+    .journey--hero { display: flex; width: 100%; font-size: 10px; gap: 4px; letter-spacing: 0.02em; justify-content: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
+  }
+  .mark-word .mark { filter: hue-rotate(-30deg) saturate(1.5) brightness(1.15); }
+  /* Hand-drawn emphasis mark — brand asset */
+  .mark-word { position: relative; display: inline-block; white-space: nowrap; line-height: 1; }
+  .mark-word .mark { position: absolute; pointer-events: none; display: block; }
+  .mark-word--circle .mark { left: -18px; top: -20px; width: calc(100% + 36px); height: calc(100% + 40px); }
+  .mark-word--underline .mark { left: -4px; bottom: -10px; width: calc(100% + 8px); height: auto; }
+</style>
+</head>
+<body>
+
+<div class="preheader">2:00 PM CT today. Laptop or desktop, wired internet if you have it.</div>
+
+<div class="email">
+
+  <div class="banner">
+
+  <div class="header">
+    <div class="wordmark" aria-label="SpotOn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/>
+      </svg>
+      <span style="color:#FFFFFF;font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;">SpotOn</span>
+    </div>
+    <div class="journeys">
+      <div class="journey journey--overall" role="list" aria-label="Onboarding phase">
+        <span class="journey-step journey-step--active" role="listitem">Kick-off</span>
+        <span class="journey-arrow" aria-hidden="true"></span>
+        <span class="journey-step" role="listitem">POS build</span>
+        <span class="journey-arrow" aria-hidden="true"></span>
+        <span class="journey-step" role="listitem">Install &amp; train</span>
+        <span class="journey-arrow" aria-hidden="true"></span>
+        <span class="journey-step" role="listitem">Go live</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-image">
+      <div class="journey journey--hero" role="list" aria-label="Onboarding phase">
+              <span class="journey-step journey-step--active" role="listitem">Kick-off</span>
+              <span class="journey-arrow" aria-hidden="true"></span>
+              <span class="journey-step" role="listitem">POS build</span>
+              <span class="journey-arrow" aria-hidden="true"></span>
+              <span class="journey-step" role="listitem">Install &amp; train</span>
+              <span class="journey-arrow" aria-hidden="true"></span>
+              <span class="journey-step" role="listitem">Go live</span>
+            </div>
+      <h1 class="opener"><span class="mark-word mark-word--underline">Today's<img class="mark" src="marks/lightblueline.png" alt=""></span> your kickoff call</h1>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="body">
+    <span class="chip">Reminder</span>
+    <p class="lede">Hi Maria,</p>
+    <p>We're meeting today to plan your install.</p>
+  </div>
+
+  <div class="when">
+    <div class="when-day">
+      <div class="when-month">Apr</div>
+      <div class="when-date">28</div>
+    </div>
+    <div class="when-body">
+      <div class="when-label">Today</div>
+      <div class="when-time">2:00 PM CT</div>
+      <div class="when-zoom">Zoom link sent in your calendar invite</div>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="#" class="btn">Join Zoom</a>
+    <p class="cta-note">Join from a laptop or desktop with strong internet, not a phone.</p>
+  </div>
+
+  <div class="items">
+    <div class="items-label">Have ready</div>
+    <ul>
+      <li>Your hours of operation, especially the slow days we can install around.</li>
+      <li>The <a href="#">onboarding deck</a> open in another tab so we can walk through it together.</li>
+    </ul>
+  </div>
+
+  <div class="helper">
+    Running late or need to move it? Reply to this email or call <a href="tel:+13125550142">(312) 555-0142</a>.
+  </div>
+
+  <div class="signature">
+    <div class="signoff">Talk soon,</div>
+    <div class="name">The Onboarding Team</div>
+  </div>
+
+  <div class="footer">
+    SpotOn &middot; 100 California Street, Suite 700, San Francisco, CA 94111<br />
+    <a href="#">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="#">Manage preferences</a>
+  </div>
+
+</div>
+
+</body>
+</html>

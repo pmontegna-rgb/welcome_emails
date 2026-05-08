@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SpotOn Welcome Sequence</title>
+<style>
+  :root {
+    --navy: #0D0A2E;
+    --blue: #2D71E8;
+    --blue-deep: #174AB5;
+    --blue-soft: #EFF5FF;
+    --slate: #3B4A68;
+    --muted: #637CA8;
+    --hairline: #E2E9F3;
+    --bg: #F4F7FA;
+    --white: #FFFFFF;
+    --ink: #0A091B;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .topbar {
+    background: var(--navy);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark { display: flex; align-items: center; gap: 12px; }
+  .wordmark span {
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .topbar-tag {
+    color: rgba(255,255,255,0.55);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 32px 80px;
+  }
+  .intro {
+    margin-bottom: 40px;
+  }
+  .intro .eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .intro h1 {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin: 0 0 14px;
+  }
+  .intro h1 .accent { color: var(--blue); }
+  .intro p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--slate);
+    margin: 0;
+    max-width: 560px;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .section-divider {
+    margin: 48px 0 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--hairline);
+  }
+  .section-divider .eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-divider h2 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+  .section-divider h2 .accent { color: var(--blue); }
+  .section-divider p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--slate);
+    margin: 0;
+    max-width: 560px;
+  }
+  .card {
+    display: flex;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover {
+    border-color: var(--blue);
+    transform: translateY(-1px);
+  }
+  .card-num {
+    flex-shrink: 0;
+    width: 88px;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .card-num .dot { color: var(--blue); }
+  .card-body {
+    flex: 1;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+  .card-source {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .card-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .card-sub {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.5;
+  }
+  .card-action {
+    flex-shrink: 0;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    gap: 6px;
+  }
+  .card-action span { white-space: nowrap; }
+
+  /* Dual-action card variant */
+  .card.card-dual { cursor: default; }
+  .card.card-dual:hover {
+    border-color: var(--hairline);
+    transform: none;
+  }
+  .card-actions {
+    flex-shrink: 0;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 8px;
+    min-width: 160px;
+  }
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 96px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .card-btn--primary {
+    background: var(--blue);
+    color: var(--white);
+    border: 1px solid var(--blue);
+  }
+  .card-btn--primary:hover {
+    background: var(--blue-deep);
+    border-color: var(--blue-deep);
+  }
+  .card-btn--secondary {
+    background: var(--white);
+    color: var(--blue);
+    border: 1px solid var(--blue);
+  }
+  .card-btn--secondary:hover {
+    background: var(--blue-soft);
+  }
+
+  .footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  /* Journey strip */
+  .journey {
+    margin: 32px 0 40px;
+    padding: 20px 28px;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .journey-step {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .journey-step--active {
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .journey-arrow {
+    flex: 1 1 auto;
+    min-width: 12px;
+    height: 1px;
+    background: var(--hairline);
+    position: relative;
+  }
+  .journey-arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid var(--muted);
+    border-top: 1.5px solid var(--muted);
+    transform: translateY(-50%) rotate(45deg);
+    margin-top: -1px;
+    opacity: 0.55;
+  }
+
+  @media (max-width: 600px) {
+    .topbar { padding: 20px 24px; }
+    .container { padding: 40px 20px 60px; }
+    .intro h1 { font-size: 34px; }
+    .card { flex-direction: row; }
+    .card-num { width: 64px; font-size: 22px; }
+    .card-body { padding: 18px 18px; }
+    .card-action { padding: 0 18px; }
+    .card-action span { display: none; }
+    .card-action::after { content: '\203A'; font-size: 22px; }
+    .journey { padding: 14px 16px; font-size: 11px; gap: 8px; letter-spacing: 0.02em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wordmark" aria-label="SpotOn">
+    <svg width="26" height="26" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M 20 0 A 20 20 0 1 1 19.99 0 Z M 20 7.5 A 12.5 12.5 0 1 0 20.01 7.5 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+    </svg>
+    <span>SpotOn</span>
+  </div>
+  <div class="topbar-tag">Welcome sequence preview</div>
+</div>
+
+<div class="container">
+
+  <div class="section-divider" style="margin-top: 0; padding-top: 0; border-top: 0;">
+    <div class="eyebrow">Signup</div>
+    <h2>Account creation<span class="accent">.</span></h2>
+    <p>Activation emails sent before onboarding begins. Triggered by Okta when an account is provisioned. No journey nav, no numbering — pre-sequence.</p>
+  </div>
+
+  <div class="stack">
+
+    <a class="card" href="signup-welcome-after.html">
+      <div class="card-body">
+        <div class="card-source">Account activation</div>
+        <div class="card-title">Welcome to SpotOn.</div>
+        <div class="card-sub">First touch after signup. Confirms the account, surfaces the username, and drops the activation CTA. Standard 30-day expiration note.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <a class="card" href="signup-activate-after.html">
+      <div class="card-body">
+        <div class="card-source">Account activation</div>
+        <div class="card-title">Your account is ready.</div>
+        <div class="card-sub">Alternate activation message — leads with the dashboard pitch and what activation unlocks. Same CTA pattern.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+  </div>
+
+  <div class="section-divider">
+    <div class="eyebrow">Welcome</div>
+    <h2>First touches<span class="accent">.</span></h2>
+    <p>The two notes that set the tone before any scheduling work begins — a co-CEO welcome and the team email that explains what happens next.</p>
+  </div>
+
+  <div class="stack">
+
+    <a class="card" href="ceo-letter-after.html">
+      <div class="card-num">01<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Co-CEOs</div>
+        <div class="card-title">You picked us.</div>
+        <div class="card-sub">A short note from Matt and Zach. Sets the tone: real people, real partnership.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <div class="card card-dual">
+      <div class="card-num">02<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From onboarding</div>
+        <div class="card-title">Welcome to SpotOn. Here's what happens next.</div>
+        <div class="card-sub">Three things we need. The path ahead. One reply if anything's off.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="welcome-email.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="welcome-email-after.html">New email</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">
+    <div class="eyebrow">Kickoff workflow</div>
+    <h2>Plan the install, lock the date<span class="accent">.</span></h2>
+    <p>Six touches that get the kickoff call booked, attended, and turned into a written plan — invite, nudge if it isn't booked, success email when scheduled, day-of reminder, reschedule if they don't show, and the recap that closes the loop.</p>
+  </div>
+
+  <div class="stack">
+
+    <div class="card card-dual">
+      <div class="card-num">03<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Onboarding Team</div>
+        <div class="card-title">Schedule your kickoff call.</div>
+        <div class="card-sub">First scheduling email. No specialist named yet — they're assigned after the kickoff is on the books. Includes the install roadmap and what to check before the call.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="installer-email.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="installer-email-after.html">New email</a>
+      </div>
+    </div>
+
+    <div class="card card-dual">
+      <div class="card-num">04<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Let's get this on the calendar.</div>
+        <div class="card-sub">Reminder when the kickoff isn't booked. Names the consequence — until we kickoff, install date can't be locked.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="kickoff-nudge.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="kickoff-nudge-after.html">New email</a>
+      </div>
+    </div>
+
+    <a class="card" href="kickoff-scheduled-after.html">
+      <div class="card-num">05<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Onboarding Team</div>
+        <div class="card-title">You're booked.</div>
+        <div class="card-sub">Triggered success email — fires after the merchant books from 03, 04, or 06. Confirms the kickoff is scheduled and tees up the Onboarding Specialist outreach.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <a class="card" href="kickoff-reminder-after.html">
+      <div class="card-num">06<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Today's your kickoff.</div>
+        <div class="card-sub">Day-of reminder. Big date block, Zoom CTA, "Have ready" checklist (laptop, wired internet, hours of operation).</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <div class="card card-dual">
+      <div class="card-num">07<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Let's try this again.</div>
+        <div class="card-sub">Sent after a kickoff no-show. Brief, empathetic, two paths to reschedule (calendar or reply).</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="kickoff-reschedule.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="kickoff-reschedule-after.html">New email</a>
+      </div>
+    </div>
+
+    <div class="card card-dual">
+      <div class="card-num">08<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Here's what we agreed.</div>
+        <div class="card-sub">Post-kickoff recap. Six items to send, the menu consult date, and the install-date deadlines that protect their go-live.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="kickoff-recap.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="kickoff-recap-after.html">New email</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">
+    <div class="eyebrow">Menu consult workflow</div>
+    <h2>Get the menu built and approved<span class="accent">.</span></h2>
+    <p>Two parallel flows — the primary menu consult and an optional follow-up when more time is needed. Each follows the same pattern: invite, scheduled, nudge, day-of reminder, reschedule. Capped by the approval email and the built confirmation that locks the menu before go-live.</p>
+  </div>
+
+  <div class="stack">
+
+    <div class="card card-dual">
+      <div class="card-num">09<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Now we build your menu.</div>
+        <div class="card-sub">The original invite. 90 minutes on Zoom, what to bring, what to send ahead.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="menu-consult-invite.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="menu-consult-invite-after.html">New email</a>
+      </div>
+    </div>
+
+    <a class="card" href="menu-consult-scheduled-after.html">
+      <div class="card-num">10<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Menu Consultation Team</div>
+        <div class="card-title">Your menu consult is booked.</div>
+        <div class="card-sub">Triggered success email — fires after the merchant books from 08, 09, or 11. Confirms the consult, sets Zoom expectations, and lists what to bring.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <div class="card card-dual">
+      <div class="card-num">11<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Don't lose your install date.</div>
+        <div class="card-sub">Reminder when the consult isn't booked. Names the consequence and points back to scheduling.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="menu-consult-nudge.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="menu-consult-nudge-after.html">New email</a>
+      </div>
+    </div>
+
+    <a class="card" href="menu-consult-reminder-after.html">
+      <div class="card-num">12<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Today we build your menu.</div>
+        <div class="card-sub">Day-of reminder. Big date block, Zoom CTA, "Have ready" checklist (current menu, laptop, specials, real pricing, modifiers).</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <div class="card card-dual">
+      <div class="card-num">13<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Let's pick a new time.</div>
+        <div class="card-sub">Sent after a no-show. Brief, empathetic, no piling on. One CTA to reschedule.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="menu-consult-reschedule.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="menu-consult-reschedule-after.html">New email</a>
+      </div>
+    </div>
+
+    <a class="card" href="menu-consult-followup-invite-after.html">
+      <div class="card-num">14<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Menu Consultation Team</div>
+        <div class="card-title">Let's finish your menu.</div>
+        <div class="card-sub">Follow-up consult invite — fires when more time is needed after the primary consult. Same scheduling pattern.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <a class="card" href="menu-consult-followup-scheduled-after.html">
+      <div class="card-num">15<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Menu Consultation Team</div>
+        <div class="card-title">Your follow-up consult is booked.</div>
+        <div class="card-sub">Triggered success email — fires when the merchant books from 11.1, 11.3, or 11.5.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <a class="card" href="menu-consult-followup-nudge-after.html">
+      <div class="card-num">16<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Menu Consultation Team</div>
+        <div class="card-title">Don't lose your install date.</div>
+        <div class="card-sub">Reminder when the follow-up isn't booked. Same urgency framing as the primary nudge.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <a class="card" href="menu-consult-followup-reminder-after.html">
+      <div class="card-num">17<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Menu Consultation Team</div>
+        <div class="card-title">Today we finish your menu.</div>
+        <div class="card-sub">Day-of reminder for the follow-up consult. Date block, Zoom CTA, "Have ready" checklist.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <a class="card" href="menu-consult-followup-reschedule-after.html">
+      <div class="card-num">18<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Menu Consultation Team</div>
+        <div class="card-title">Let's pick a new time.</div>
+        <div class="card-sub">Sent after a no-show on the follow-up consult. Brief, empathetic, one CTA to reschedule.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <div class="card card-dual">
+      <div class="card-num">19<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Approve your menu.</div>
+        <div class="card-sub">Final review after the consult. The 48-hour rule up top, three review sections, the actual tax rates on file. Silence equals approved.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="menu-confirmation.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="menu-confirmation-after.html">New email</a>
+      </div>
+    </div>
+
+    <a class="card" href="menu-built-after.html">
+      <div class="card-num">20<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Your menu is built.</div>
+        <div class="card-sub">Success email after menu approval. Quick celebration, then points to site inspection as the last gate before hardware ships.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+  </div>
+
+  <div class="section-divider">
+    <div class="eyebrow">Site readiness workflow</div>
+    <h2>Walk the space, fix the wiring<span class="accent">.</span></h2>
+    <p>Six touches that get the site checked, wired, and confirmed before hardware ships — invite, nudge, day-of reminder, reschedule, the wiring follow-up that names exactly what's missing, and the site-ready green light.</p>
+  </div>
+
+  <div class="stack">
+
+    <div class="card card-dual">
+      <div class="card-num">21<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From site readiness</div>
+        <div class="card-title">Let's walk your space.</div>
+        <div class="card-sub">Original invite. 30 min on Zoom from a phone or tablet, downloads to grab ahead, what we'll be looking at.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="site-inspection-invite.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="site-inspection-invite-after.html">New email</a>
+      </div>
+    </div>
+
+    <a class="card" href="site-inspection-scheduled-after.html">
+      <div class="card-num">22<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From the Site Readiness Team</div>
+        <div class="card-title">Your site inspection is booked.</div>
+        <div class="card-sub">Triggered success email — fires when the merchant books from the invite, nudge, or reschedule. Confirms the time and lists what to have ready for the walkthrough.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <div class="card card-dual">
+      <div class="card-num">23<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From site readiness</div>
+        <div class="card-title">Let's check the site this week.</div>
+        <div class="card-sub">Reminder when the survey isn't booked. Names the consequence — hardware ships once we've checked the site.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="site-inspection-nudge.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="site-inspection-nudge-after.html">New email</a>
+      </div>
+    </div>
+
+    <a class="card" href="site-inspection-reminder-after.html">
+      <div class="card-num">24<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From site readiness</div>
+        <div class="card-title">We're walking your site today.</div>
+        <div class="card-sub">Day-of reminder. Big date block, Zoom CTA, "Have ready" checklist (phone, wifi, apps installed).</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <div class="card card-dual">
+      <div class="card-num">25<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From site readiness</div>
+        <div class="card-title">Let's get back on track.</div>
+        <div class="card-sub">Sent after a no-show. Brief, empathetic. One CTA to reschedule, reply path as backup.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="site-inspection-reschedule.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="site-inspection-reschedule-after.html">New email</a>
+      </div>
+    </div>
+
+    <div class="card card-dual">
+      <div class="card-num">26<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From site readiness</div>
+        <div class="card-title">Your space needs some wiring.</div>
+        <div class="card-sub">Post-survey wiring requirements. Amber list of what's needed, what SpotOn covers, what to send to wiring@spoton.com, full cable spec reference.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="wiring-followup.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="wiring-followup-after.html">New email</a>
+      </div>
+    </div>
+
+    <a class="card" href="site-ready-after.html">
+      <div class="card-num">27<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From site readiness</div>
+        <div class="card-title">Your site is ready.</div>
+        <div class="card-sub">Success email after site inspection clears. Confirms hardware ships this week, install day is locked.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+  </div>
+
+  <div class="section-divider">
+    <div class="eyebrow">Hardware shipping</div>
+    <h2>Boxes on the way<span class="accent">.</span></h2>
+    <p>The shipping notification. Tracking, ETA, what to do when boxes land — and the 30-day hardware billing notice surfaced cleanly so it doesn't catch them by surprise.</p>
+  </div>
+
+  <div class="stack">
+
+    <div class="card card-dual">
+      <div class="card-num">28<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">Your hardware is on the way.</div>
+        <div class="card-sub">Tracking number, estimated arrival, package count. "Don't open the boxes" instructions, sign-for-it heads up, and the 30-day billing notice.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="hardware-shipped.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="hardware-shipped-after.html">New email</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider">
+    <div class="eyebrow">Install &amp; go-live</div>
+    <h2>From the installer's intro to live transactions<span class="accent">.</span></h2>
+    <p>Four touches from the installer landing on-site through the merchant being live — meet your installer, the 3-day pre-install reminder with what's still missing, the day-of arrival note, and the wrap that hands them off to support.</p>
+  </div>
+
+  <div class="stack">
+
+    <a class="card" href="installer-intro-after.html">
+      <div class="card-num">29<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your installer</div>
+        <div class="card-title">Meet your installer.</div>
+        <div class="card-sub">Personal intro from the installer running the on-site setup. What to expect on install day, what to have ready, direct contact info.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <a class="card" href="pre-install-after.html">
+      <div class="card-num">30<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your installer</div>
+        <div class="card-title">Installing in 3 days.</div>
+        <div class="card-sub">3-day reminder. What's still missing (wiring confirmation, etc.), what to expect on install day, what to have ready.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <a class="card" href="install-day-after.html">
+      <div class="card-num">31<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your installer</div>
+        <div class="card-title">Installing today.</div>
+        <div class="card-sub">Day-of arrival note. Marcus is on his way; sets expectations for the install window and the staff training portion.</div>
+      </div>
+      <div class="card-action"><span>Open</span></div>
+    </a>
+
+    <div class="card card-dual">
+      <div class="card-num">32<span class="dot">.</span></div>
+      <div class="card-body">
+        <div class="card-source">From your Specialist</div>
+        <div class="card-title">You're live.</div>
+        <div class="card-sub">Wrap from onboarding. Co-CEO welcome video slot, link to SpotOn Help, three support channels with hours, 30-day handoff note from Sarah.</div>
+      </div>
+      <div class="card-actions">
+        <a class="card-btn card-btn--primary" href="go-live-wrap.html">Before vs After</a>
+        <a class="card-btn card-btn--secondary" href="go-live-wrap-after.html">New email</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Mockups for review. Copy and design subject to iteration.<br />
+    Lifestyle imagery sourced from spoton.com for design intent.
+  </div>
+
+</div>
+
+</body>
+</html>

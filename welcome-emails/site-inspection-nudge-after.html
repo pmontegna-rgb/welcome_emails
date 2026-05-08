@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reminder: schedule your virtual site inspection</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --navy: #0D0A2E;
+    --blue: #2D71E8;
+    --blue-deep: #174AB5;
+    --blue-soft: #EFF5FF;
+    --slate: #3B4A68;
+    --muted: #637CA8;
+    --hairline: #E2E9F3;
+    --bg: #F4F7FA;
+    --white: #FFFFFF;
+    --ink: #0A091B;
+    --amber: #F79009;
+    --amber-bg: #FFFAEB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--bg);
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .preheader {
+    max-width: 600px;
+    margin: 0 auto 12px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .email {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(13, 10, 46, 0.06);
+  }
+  .banner {
+    background: linear-gradient(180deg, #1B1858 0%, #0D0A2E 100%);
+  }
+  .header {
+    background: transparent;
+    padding: 20px 48px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark { display: flex; align-items: center; gap: 8px; }
+  .wordmark svg { display: block; }
+  .hero {
+    position: relative;
+    background: transparent;
+    color: var(--white);
+    padding: 0;
+    overflow: hidden;
+  }
+  .hero-image {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 48px 24px;
+  }
+  .eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    margin-bottom: 12px;
+  }
+  .opener {
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin: 0;
+    color: var(--white);
+  }
+  .body {
+    padding: 24px 48px 0;
+    color: var(--slate);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .body p { margin: 0 0 12px; }
+  .body p:last-child { margin-bottom: 0; }
+  .body p strong { color: var(--navy); font-weight: 600; }
+  .body p.lede {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .chip {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--amber);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .aside {
+    margin: 24px 48px;
+    padding: 16px 24px;
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 12px 12px 0;
+  }
+  .aside-title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--amber);
+    margin: 0 0 8px;
+  }
+  .aside-body {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--navy);
+    margin: 0;
+  }
+  .cta-wrap { padding: 0 48px; margin: 24px 0; }
+  .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    background: var(--blue);
+    color: var(--white) !important;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 96px;
+    letter-spacing: 0;
+  }
+  .cta-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 12px 0 0;
+  }
+  .reminders {
+    margin: 24px 48px;
+    padding: 24px;
+    background: var(--bg);
+    border-radius: 12px;
+  }
+  .reminders-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .reminders ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .reminders li {
+    padding: 6px 0;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .reminders li + li { border-top: 1px solid var(--hairline); }
+  .reminders a {
+    color: var(--blue-deep);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .signature {
+    margin: 32px 48px 16px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .signature .signoff {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .signature .name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .footer {
+    padding: 24px 48px 32px;
+    background: var(--bg);
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .footer a {
+    color: var(--muted);
+    text-decoration: underline;
+  }
+  /* Hand-drawn emphasis mark — brand asset */
+  .mark-word {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .mark-word .mark {
+    position: absolute;
+    pointer-events: none;
+    display: block;
+  }
+  .mark-word--circle .mark {
+    left: -18px;
+    top: -20px;
+    width: calc(100% + 36px);
+    height: calc(100% + 40px);
+  }
+  .mark-word--underline .mark {
+    left: -4px;
+    bottom: -10px;
+    width: calc(100% + 8px);
+    height: auto;
+  }
+  /* Journey strip — compact in-header variant */
+  .journey {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .journey-step {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 500;
+  }
+  .journey-step--active {
+    color: var(--white);
+    font-weight: 700;
+  }
+  .journey-arrow {
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    background: transparent;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.4);
+    transform: rotate(45deg);
+  }
+  .journey-arrow::after { display: none; }
+  .journey--hero { display: none; }
+  @media (max-width: 520px) {
+    .header, .body, .footer, .cta-wrap { padding-left: 24px; padding-right: 24px; }
+    .hero-image { padding: 12px 24px 24px; }
+    .opener { font-size: 28px; }
+    .aside, .reminders, .signature { margin-left: 24px; margin-right: 24px; }
+    .header { flex-wrap: wrap; row-gap: 10px; padding-top: 14px; padding-bottom: 14px; }
+    .header .journey { display: none; }
+    .journey--hero { display: flex; width: 100%; font-size: 10px; gap: 4px; letter-spacing: 0.02em; justify-content: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
+  }
+  .mark-word .mark { filter: hue-rotate(-30deg) saturate(1.5) brightness(1.15); }
+</style>
+</head>
+<body>
+
+<div class="preheader">Hardware ships after we've checked the site. Pick a time today.</div>
+
+<div class="email">
+
+  <div class="banner">
+
+  <div class="header">
+    <div class="wordmark" aria-label="SpotOn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/>
+      </svg>
+      <span style="color:#FFFFFF;font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;">SpotOn</span>
+    </div>
+    <div class="journey" role="list" aria-label="Onboarding phase">
+      <span class="journey-step" role="listitem">Kick-off</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step journey-step--active" role="listitem">POS build</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step" role="listitem">Install &amp; train</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step" role="listitem">Go live</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-image">
+      <div class="journey journey--hero" role="list" aria-label="Onboarding phase">
+            <span class="journey-step" role="listitem">Kick-off</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step journey-step--active" role="listitem">POS build</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step" role="listitem">Install &amp; train</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step" role="listitem">Go live</span>
+          </div>
+      <h1 class="opener">Let's check your <span class="mark-word mark-word--circle">site<img class="mark" src="marks/lightbluecircle.png" alt=""></span> this week</h1>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="body">
+    <span class="chip">Action needed</span>
+    <p class="lede">Hi Maria,</p>
+    <p>Your virtual site inspection isn't on the calendar yet.</p>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="#" class="btn">Schedule virtual site inspection</a>
+  </div>
+
+  <div class="aside">
+    <div class="aside-title">If we don't survey in time</div>
+    <p class="aside-body">Hardware can't ship and your install date can't be confirmed.</p>
+  </div>
+
+  <div class="reminders">
+    <div class="reminders-label">Quick reminders</div>
+    <ul>
+      <li>Use a phone or tablet so you can walk around.</li>
+      <li>Connect to the wifi at the site, not your cell network.</li>
+      <li>Have <a href="#">Zoom</a> and <a href="#">Speedtest by Ookla</a> installed before the call.</li>
+    </ul>
+  </div>
+
+  <div class="signature">
+    <div class="signoff">Talk soon,</div>
+    <div class="name">SpotOn Site Readiness Team</div>
+  </div>
+
+  <div class="footer">
+    SpotOn &middot; 100 California Street, Suite 700, San Francisco, CA 94111<br />
+    <a href="#">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="#">Manage preferences</a>
+  </div>
+
+</div>
+
+</body>
+</html>

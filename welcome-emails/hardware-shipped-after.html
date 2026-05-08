@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your hardware is on the way</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --navy: #0D0A2E;
+    --blue: #2D71E8;
+    --blue-deep: #174AB5;
+    --blue-soft: #EFF5FF;
+    --slate: #3B4A68;
+    --muted: #637CA8;
+    --hairline: #E2E9F3;
+    --bg: #F4F7FA;
+    --white: #FFFFFF;
+    --ink: #0A091B;
+    --green: #027A48;
+    --amber: #F79009;
+    --amber-bg: #FFFAEB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--bg);
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .preheader {
+    max-width: 600px;
+    margin: 0 auto 12px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .email {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(13, 10, 46, 0.06);
+  }
+  .banner { background: linear-gradient(180deg, #1B1858 0%, #0D0A2E 100%); }
+  .header {
+    background: transparent;
+    padding: 20px 48px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wordmark { display: flex; align-items: center; gap: 8px; }
+  .wordmark svg { display: block; }
+  .hero { position: relative; background: transparent; color: var(--white); padding: 0; overflow: hidden; }
+  .hero-image {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 48px 24px;
+  }
+  .opener {
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin: 0;
+    color: var(--white);
+  }
+  .mark-word { position: relative; display: inline-block; white-space: nowrap; line-height: 1; }
+  .mark-word .mark { position: absolute; pointer-events: none; display: block; }
+  .mark-word--circle .mark { left: -18px; top: -20px; width: calc(100% + 36px); height: calc(100% + 40px); }
+  .mark-word--underline .mark { left: -4px; bottom: -10px; width: calc(100% + 8px); height: auto; }
+
+  /* Journey strip — compact in-header variant */
+  .journey {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-family: 'Sofia Pro', 'Poppins', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .journey-step { flex: 0 0 auto; white-space: nowrap; color: rgba(255, 255, 255, 0.55); font-weight: 500; }
+  .journey-step--active { color: var(--white); font-weight: 700; }
+  .journey-arrow {
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    background: transparent;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.4);
+    transform: rotate(45deg);
+  }
+  .journey-arrow::after { display: none; }
+  .journey--hero { display: none; }
+
+  .body {
+    padding: 24px 48px 0;
+    color: var(--slate);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .body p { margin: 0 0 12px; }
+  .body p:last-child { margin-bottom: 0; }
+  .body p strong { color: var(--navy); font-weight: 600; }
+  .body p.lede { color: var(--navy); font-size: 18px; font-weight: 600; line-height: 1.5; }
+
+  .chip {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  /* Tracking card */
+  .tracking {
+    margin: 24px 48px;
+    padding: 24px;
+    background: var(--blue-soft);
+    border-radius: 12px;
+  }
+  .tracking-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .tracking-meta { flex: 1; }
+  .tracking-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  .tracking-eta {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+  }
+  .tracking-window {
+    font-size: 13px;
+    color: var(--slate);
+    margin: 0;
+  }
+  .tracking-pkgs {
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .tracking-pkgs-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .tracking-pkgs-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .tracking-divider {
+    height: 1px;
+    background: #DCE6F5;
+    margin: 16px 0;
+  }
+  .tracking-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .tracking-detail-label {
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+  .tracking-detail-value {
+    color: var(--navy);
+    font-weight: 600;
+    font-family: 'Menlo', 'Consolas', monospace;
+  }
+
+  /* CTA */
+  .cta-wrap { padding: 0 48px; margin: 24px 0; }
+  .btn {
+    display: inline-block;
+    padding: 14px 24px;
+    background: var(--blue);
+    color: var(--white) !important;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 96px;
+    letter-spacing: 0;
+  }
+
+  /* Items checklist */
+  .items {
+    margin: 24px 48px;
+    padding: 24px;
+    background: var(--bg);
+    border-radius: 12px;
+  }
+  .items-label {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+  .items ul { list-style: none; margin: 0; padding: 0; }
+  .items li {
+    padding: 8px 0 8px 32px;
+    position: relative;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .items li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--blue);
+    border-radius: 96px;
+    background: var(--white);
+    box-sizing: border-box;
+  }
+  .items li + li { border-top: 1px solid var(--hairline); }
+
+  /* Amber aside (signing + billing notice) */
+  .aside {
+    margin: 24px 48px;
+    padding: 16px 24px;
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 12px 12px 0;
+  }
+  .aside-title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--amber);
+    margin: 0 0 8px;
+  }
+  .aside-body {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+  .aside-body:last-child { margin-bottom: 0; }
+
+  .signature {
+    margin: 32px 48px 16px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .signature .signoff { font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+  .signature .name { font-size: 16px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+
+  .footer {
+    padding: 24px 48px 32px;
+    background: var(--bg);
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .footer a { color: var(--muted); text-decoration: underline; }
+
+  @media (max-width: 520px) {
+    .header, .body, .footer, .cta-wrap { padding-left: 24px; padding-right: 24px; }
+    .hero-image { padding: 12px 24px 24px; }
+    .opener { font-size: 28px; }
+    .tracking, .items, .aside, .signature { margin-left: 24px; margin-right: 24px; }
+    .header { flex-wrap: wrap; row-gap: 10px; padding-top: 14px; padding-bottom: 14px; }
+    .header .journey { display: none; }
+    .journey--hero { display: flex; width: 100%; font-size: 10px; gap: 4px; letter-spacing: 0.02em; justify-content: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
+  }
+  .mark-word .mark { filter: hue-rotate(-30deg) saturate(1.5) brightness(1.15); }
+</style>
+</head>
+<body>
+
+<div class="preheader">3 boxes shipped via UPS. Estimated arrival Tuesday, May 12.</div>
+
+<div class="email">
+
+  <div class="banner">
+
+  <div class="header">
+    <div class="wordmark" aria-label="SpotOn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/>
+      </svg>
+      <span style="color:#FFFFFF;font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.02em;">SpotOn</span>
+    </div>
+    <div class="journey" role="list" aria-label="Onboarding phase">
+      <span class="journey-step" role="listitem">Kick-off</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step" role="listitem">POS build</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step journey-step--active" role="listitem">Install &amp; train</span>
+      <span class="journey-arrow" aria-hidden="true"></span>
+      <span class="journey-step" role="listitem">Go live</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-image">
+      <div class="journey journey--hero" role="list" aria-label="Onboarding phase">
+            <span class="journey-step" role="listitem">Kick-off</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step" role="listitem">POS build</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step journey-step--active" role="listitem">Install &amp; train</span>
+            <span class="journey-arrow" aria-hidden="true"></span>
+            <span class="journey-step" role="listitem">Go live</span>
+          </div>
+      <h1 class="opener">Your hardware is on the <span class="mark-word mark-word--underline">way<img class="mark" src="marks/lightblueline.png" alt=""></span></h1>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="body">
+    <span class="chip">Shipped</span>
+    <p class="lede">Hi Maria,</p>
+    <p>Your SpotOn hardware will be arriving soon.</p>
+  </div>
+
+  <div class="tracking">
+    <div class="tracking-row">
+      <div class="tracking-meta">
+        <div class="tracking-eyebrow">Estimated arrival</div>
+        <div class="tracking-eta">Tuesday, May 12</div>
+        <p class="tracking-window">UPS delivery window 9 AM – 7 PM</p>
+      </div>
+      <div class="tracking-pkgs">
+        <div class="tracking-pkgs-num">3</div>
+        <div class="tracking-pkgs-label">boxes</div>
+      </div>
+    </div>
+    <div class="tracking-divider"></div>
+    <div class="tracking-detail">
+      <span class="tracking-detail-label">Tracking</span>
+      <span class="tracking-detail-value">1Z999AA10123456784</span>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="https://www.ups.com/track?tracknum=1Z999AA10123456784" class="btn">Track package</a>
+  </div>
+
+  <div class="items">
+    <div class="items-label">When the boxes arrive</div>
+    <ul>
+      <li>Don't open them. Your installer will unpack everything on install day.</li>
+      <li>Store them somewhere dry and out of the way.</li>
+      <li>Someone needs to be at Corner Diner to sign — UPS won't leave it unattended.</li>
+    </ul>
+  </div>
+
+  <div class="aside">
+    <div class="aside-title">Heads up on billing</div>
+    <p class="aside-body">Hardware and shipping invoice <strong>30 days after ship date</strong>. You'll see the charge in your billing portal around June 11.</p>
+  </div>
+
+  <div class="signature">
+    <div class="signoff">Talk soon,</div>
+    <div class="name">SpotOn Implementation</div>
+  </div>
+
+  <div class="footer">
+    SpotOn &middot; 100 California Street, Suite 700, San Francisco, CA 94111<br />
+    <a href="#">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="#">Manage preferences</a>
+  </div>
+
+</div>
+
+</body>
+</html>
